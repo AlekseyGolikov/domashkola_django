@@ -1,0 +1,39 @@
+<a type="button" class="btn-delete w-50 btn btn-lg btn-danger mt-2"
+       data-bs-toggle="modal" data-bs-target="#deleteCard">Удалить карточку</a>
+
+    <!-- модальное окно удаления -->
+    <div class="modal fade" id="deleteCard" tabindex="-1"
+        aria-labelledby="deleteCardLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <!-- <h5 class="modal-title" id="deleteCardLabel">Удаление карточки</h5> -->
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Закрыть"></button>
+                </div>
+
+                <form method="post" action="{% url 'storage_admin:delete' %}">
+                    {% csrf_token %}
+
+                    <div class="modal-body text-center py-4">
+                        {% if update_node.title %}
+                            Вы точно хотите удалить карту <div class="fw-bold">{{ update_node.title }}</div>?
+                        {% else %}
+                            Вы точно хотите удалить карту <div class="fw-bold">{{ update_node.id }}</div>?
+                        {% endif %}
+                    </div>
+
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-danger px-4">Удалить</button>
+                        <button type="button" class="btn btn-secondary px-4"
+                                data-bs-dismiss="modal">Отмена</button>
+                    </div>
+
+                    <!-- id записи для вьюхи: request.POST.get('card_id') -->
+                    <input type="hidden" name="card_id" value="{{ update_node.id }}">
+                </form>
+
+            </div>
+        </div>
+    </div>

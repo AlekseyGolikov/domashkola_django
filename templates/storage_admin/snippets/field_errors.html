@@ -1,0 +1,7 @@
+{% if field.errors %}
+    <div class="error-message">
+        {% for error in field.errors %}
+            <div class="alert alert-danger py-2 mt-2 mb-0 w-100 text-center" role="alert">{{ error }}</div>
+        {% endfor %}
+    </div>
+{% endif %}

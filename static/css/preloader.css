@@ -1,7 +1,3 @@
-body {
-    margin: 0;
-}
-
 .preloader {
     position: fixed;
     left: 0;
@@ -10,7 +6,8 @@ body {
     bottom: 0;
     overflow: hidden;
     /* фоновый цвет */
-    background: #e0e0e0;
+    /* background: rgba(224, 224, 224, 0.7); */
+    background: rgba(0, 0, 0, 0.6); /* чёрный, 60% непрозрачности */
     z-index: 1001;
 }
 
@@ -26,17 +23,25 @@ body {
     animation: preloader-rotate 2s infinite linear;
 }
 
+.loaded_hiding .preloader {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.loaded .preloader {
+    display: none;
+}
+
 @keyframes preloader-rotate {
     100% {
     transform: rotate(360deg);
     }
 }
 
-.loaded_hiding .preloader {
-    transition: 0.3s opacity;
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+    .preloader__image {
+        animation: none;
+    }
 }
 
-.loaded .preloader {
-    display: none;
-}

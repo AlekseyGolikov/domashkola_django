@@ -1,0 +1,122 @@
+{% extends 'index/base.html' %}
+
+{% block content %}
+
+<div class="d-flex flex-column justify-content-center align-items-center h-100">
+
+    {% for item in res.grades %}
+        {% if item.grade_code == update_node.grade %}
+            <div class="d-none" id="grade">{{ update_node.grade }}</div>
+        {% endif %}
+    {% endfor %}
+    {% for item in res.subjects %}
+        {% if item.subject_code == update_node.subject %}
+            <div class="d-none" id="subject">{{ update_node.subject }}</div>
+        {% endif %}
+    {% endfor %}
+    {% for item in res.presentation %}
+        {% if item.presentation_code == update_node.presentation %}
+            <div class="d-none" id="presentation">{{ update_node.presentation }}</div>
+        {% endif %}
+    {% endfor %}
+    {% for item in res.formatData %}
+        {% if item.format_code == update_node.formatData %}
+            <div class="d-none" id="format">{{ update_node.formatData }}</div>
+        {% endif %}
+    {% endfor %}
+
+    <!--флажок: сохранённый файл записи -->
+    <div class="d-none" id="saved_file">{{ update_node.file }}</div>
+
+    <h1 class="text-greeting1 display-6 fw-bold text-primary mb-3">Редактирование pdf файла</h1>
+
+    {% if error %}
+        <div class="alert alert-danger py-2 mb-3 w-75 text-center" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'storage_admin:update_pdf' %}{{ href }}"
+          enctype="multipart/form-data"
+          class="w-75 rounded-3 bg-body-tertiary p-4">
+
+        {% csrf_token %}
+        {% for f in form %}
+
+            {% if f.id_for_label == 'id_file' %}
+
+                <div class="mb-4">
+                    <label for="{{ f.id_for_label }}" class="form-label w-100 text-center text-primary fw-bold">{{ f.label }}</label>
+                    {{ f }}
+
+                    <div class="small text-body-secondary mt-1" id="current_file">
+                        Текущий файл: <span id="current_file_name">{{ update_node.file }}</span>
+                    </div>
+
+                    <div class="btn btn-secondary w-100 mt-2 d-none" id="clear_file">Очистить поле</div>
+
+                    <!-- сигнал серверу: файл очищен вручную (у FileInput нет чекбокса) -->
+                    <input type="hidden" name="file_cleared" id="id_file_cleared" value="">
+
+                    {% include 'storage_admin/snippets/field_errors.html' with field=f %}
+                </div>
+
+            {% else %}
+
+                <div class="mb-4">
+                    <label for="{{ f.id_for_label }}" class="form-label w-100 text-center text-primary fw-bold">{{ f.label }}</label>
+                    {{ f }}
+
+                    {% include 'storage_admin/snippets/field_errors.html' with field=f %}
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+        <button class="w-100 btn btn-lg btn-primary mt-2" type="submit">Обновить</button>
+    </form>
+
+    {% include 'storage_admin/snippets/modal_window_delete.html' %}
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const fileInput = document.getElementById('id_file');
+        const clearFileBtn = document.getElementById('clear_file');
+        const clearFlag = document.getElementById('id_file_cleared');
+
+        const savedFile = document.getElementById('saved_file').textContent.trim();
+
+        // показываем только имя файла, без пути
+        const fileNameEl = document.getElementById('current_file_name');
+        if (fileNameEl) {
+            fileNameEl.textContent = savedFile.split('/').pop();
+        }
+
+        // кнопка видна, только когда есть что чистить: выбран новый файл
+        const syncFile = () =>
+            clearFileBtn.classList.toggle('d-none', fileInput.files.length === 0);
+        syncFile();
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                clearFlag.value = '';   // новая загрузка отменяет сигнал очистки
+            }
+            syncFile();
+        });
+
+        clearFileBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            clearFlag.value = '1';
+            syncFile();
+        });
+
+        // прежний код страницы
+        document.getElementById("id_grade").value = document.getElementById('grade').textContent;
+        document.getElementById("id_subject").value = document.getElementById('subject').textContent;
+        document.getElementById("id_presentation").value = document.getElementById('presentation').textContent;
+    });
+</script>
+
+{% endblock content %}

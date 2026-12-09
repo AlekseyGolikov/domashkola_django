@@ -25,7 +25,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('storage.urls')),
     path('android/', include('android.urls')),
-    path('accounts/', include('accounts.urls'))
+    path('accounts/', include('accounts.urls')),
+    path('data/', include('storage_admin.urls')),
+
     # path('accounts/', include('django.contrib.auth.urls')),
     # path('accounts/', include('accounts.urls', namespace='accounts')),
 ]
@@ -38,5 +40,8 @@ urlpatterns += static(settings.STATIC_URL,
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL,
 	document_root=settings.MEDIA_ROOT)
+
+if not settings.DEBUG:
+    handler404 = 'domashkola.views.custom_page_not_found'
 
     # urlpatterns += debug_toolbar_urls()

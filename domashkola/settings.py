@@ -1,3 +1,4 @@
+#domashkola/settings.py
 """
 Django settings for domashkola project.
 
@@ -46,6 +47,7 @@ INSTALLED_APPS = [
     'storage.apps.StorageConfig',
     'android.apps.AndroidConfig',
     'accounts.apps.AccountsConfig',
+    'storage_admin.apps.StorageAdminConfig',
     # 'debug_toolbar',
     'crispy_forms',
 ]
@@ -96,7 +98,7 @@ DATABASES = {
 # Authentication
 
 AUTHENTICATION_BACKENDS = [
-    # 'django.contrib.auth.backends.ModelBackend',
+    'django.contrib.auth.backends.ModelBackend',
     'accounts.authentication.EmailAuthBackend',
 ]
 
@@ -177,18 +179,18 @@ USE_TZ = True
 # MEDIA_URL = '/media/'
 
 
-# STATICFILES_DIRS = [
-#    os.path.join(BASE_DIR, "static"),
-# ]
-
 STATIC_URL = 'static/'
+
 STATICFILES_DIRS = [
    BASE_DIR / "static",
 ]
 
+
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media/'
 
+# MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

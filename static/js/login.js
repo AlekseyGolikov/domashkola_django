@@ -1,4 +1,6 @@
-    function togglePassShowing(id_span, id_icon) {
+//static/js/login
+function togglePassShowing(id_span, id_icon) {
+
     var x = document.getElementById(id_span);   //"id_new_password2"
     var icon = document.getElementById(id_icon);    //"passShowingIcon5"
     if (x.type === "password") {
@@ -17,5 +19,18 @@
     }
 }
 
+// function getAlertMsg(condition, message, type){
+//     const alertPlaceholder = document.getElementById('liveAlertPlaceholder')
+//     // const appendAlert = (message, type) => {
+//     const wrapper = document.createElement('div')
+//     wrapper.innerHTML = [
+//         `<div class="alert alert-${type} alert-dismissible d-flex justify-content-center" role="alert">`,
+//         `   <div>${message}</div>`,
+//         '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+//         '</div>'
+//     ].join('')
 
-
+//     if(condition){
+//         alertPlaceholder.append(wrapper)
+//     }
+// }

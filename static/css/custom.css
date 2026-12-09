@@ -99,6 +99,42 @@ a:visited {
     height: 720px;
 }
 
+#successPopup {
+  transition: opacity 2s ease-out;
+  opacity: 1; /* начальное состояние */
+}
+
+/* точка отсчёта для абсолютного позиционирования стикера */
+body {
+    position: relative;
+}
+
+/* стикер сворачивания всех веток: правый нижний угол экрана, прокручивается с контентом */
+.sticker-collapse {
+    position: fixed;
+    bottom: 70px;                       /* выше футера */
+    right: 20px;                        /* отсчёт от края окна */
+    z-index: 1040;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    line-height: 1;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+    opacity: .75;
+    transition: opacity .2s;
+}
+
+.sticker-collapse:hover {
+    opacity: 1;
+}
+
+.sticker-collapse svg {
+    width: 22px;
+    height: 22px;
+}
+
+
 /* Маленькие экраны */
 @media screen and (max-width: 500px) {
     .hide-item-on-small-display {

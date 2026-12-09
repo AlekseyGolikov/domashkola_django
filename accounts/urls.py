@@ -1,3 +1,4 @@
+#accounts/urls.py
 from django.urls import path
 from django.contrib.auth.views import LogoutView, PasswordChangeDoneView, PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView
 from django.urls import reverse_lazy
@@ -11,6 +12,7 @@ urlpatterns = [
     path('logout/', LogoutView.as_view(), name='logout'),
     path('signup/', views.signup_view, name='signup'),
     path('cabinet/', views.cabinet_view, name='cabinet'),
+    path('first_name_change/', views.first_name_change, name='first_name_change'),
     path('password-change/', views.password_change_view, name='password_change'),
     path('password-change/done/',
          PasswordChangeDoneView.as_view(
@@ -38,4 +40,6 @@ urlpatterns = [
              template_name="accounts/password_reset_complete.html"),
              name='password_reset_complete'),
     path('get_session_info/', views.get_session_info, name='get_session_info'),
+    path('session_info/', views.get_session_info, name='session_info'),
+
 ]

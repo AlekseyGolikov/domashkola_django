@@ -1,0 +1,19 @@
+{% extends 'index/base.html' %}
+
+{% block content %}
+
+<div class="d-flex flex-column justify-content-center align-items-center h-100 ">
+
+    <div class=" d-flex flex-column w-75">
+
+
+        <a type="button" href="{% url 'storage_admin:upload_text' %}{{ href }}&formatData=text" id="add_text" class="btn btn-primary my-2 w-100">Добавить текст</a>
+        <a type="button" href="{% url 'storage_admin:upload_pdf' %}{{ href }}&formatData=files" id="upload_pdf" class="btn btn-primary my-2 w-100">Добавить PDF файл</a>
+        <a type="button" href="{% url 'storage_admin:upload_video' %}{{ href }}&formatData=movies" id="upload_video" class="btn btn-primary my-2 w-100">Добавить видео</a>
+        <a type="button" href="{% url 'storage_admin:upload_img' %}{{ href }}&formatData=images" id="upload_img" class="btn btn-primary my-2 w-100">Добавить картинку</a>
+    </div>
+
+</div>
+
+
+{% endblock content %}

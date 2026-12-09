@@ -1,0 +1,102 @@
+{% extends 'index/base.html' %}
+
+{% block content %}
+
+<div class="d-flex flex-column justify-content-center align-items-center h-100">
+
+    {% for item in res.grades %}
+        {% if item.grade_code == update_node.grade %}
+            <div class="d-none" id="grade">{{ update_node.grade }}</div>
+        {% endif %}
+    {% endfor %}
+    {% for item in res.subjects %}
+        {% if item.subject_code == update_node.subject %}
+            <div class="d-none" id="subject">{{ update_node.subject }}</div>
+        {% endif %}
+    {% endfor %}
+    {% for item in res.presentation %}
+        {% if item.presentation_code == update_node.presentation %}
+            <div class="d-none" id="presentation">{{ update_node.presentation }}</div>
+        {% endif %}
+    {% endfor %}
+    {% for item in res.formatData %}
+        {% if item.format_code == update_node.formatData %}
+            <div class="d-none" id="format">{{ update_node.formatData }}</div>
+        {% endif %}
+    {% endfor %}
+
+    <h1 class="text-greeting1 display-6 fw-bold text-primary mb-3">Редактирование текста</h1>
+
+    {% if error %}
+        <div class="alert alert-danger py-2 mb-3 w-75 text-center" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'storage_admin:update_text' %}{{ href }}" novalidate
+          class="w-75 rounded-3 bg-body-tertiary p-4">
+
+        {% csrf_token %}
+        {% for f in form %}
+
+            <div class="mb-4">
+                <label for="{{ f.id_for_label }}" class="form-label w-100 text-center text-primary fw-bold">{{ f.label }}</label>
+                {{ f }}
+
+                {% if f.id_for_label == 'id_link' %}
+                    <div class="btn btn-secondary w-100 mt-2 d-none" id="clear_link">Очистить поле</div>
+                {% endif %}
+
+                {% if f.id_for_label == 'id_content' %}
+                    <div class="btn btn-secondary w-100 mt-2 d-none" id="clear_content">Очистить поле</div>
+                {% endif %}
+
+                {% include 'storage_admin/snippets/field_errors.html' with field=f %}
+            </div>
+
+        {% endfor %}
+
+        <button class="w-100 btn btn-lg btn-primary mt-2" type="submit">Обновить</button>
+    </form>
+
+    {% include 'storage_admin/snippets/modal_window_delete.html' %}
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const linkInput = document.getElementById('id_link');
+        const contentInput = document.getElementById('id_content');
+        const clearLinkBtn = document.getElementById('clear_link');
+        const clearContentBtn = document.getElementById('clear_content');
+
+        // кнопка очистки ссылки: видна, когда в поле есть текст
+        const syncLink = () =>
+            clearLinkBtn.classList.toggle('d-none', linkInput.value.trim() === '');
+        syncLink();
+
+        linkInput.addEventListener('input', syncLink);
+
+        clearLinkBtn.addEventListener('click', () => {
+            linkInput.value = '';
+            syncLink();
+        });
+
+        // кнопка очистки текста: видна, когда в поле есть текст
+        const syncContent = () =>
+            clearContentBtn.classList.toggle('d-none', contentInput.value.trim() === '');
+        syncContent();
+
+        contentInput.addEventListener('input', syncContent);
+
+        clearContentBtn.addEventListener('click', () => {
+            contentInput.value = '';
+            syncContent();
+        });
+
+        document.getElementById("id_grade").value = document.getElementById('grade').textContent;
+        document.getElementById("id_subject").value = document.getElementById('subject').textContent;
+        document.getElementById("id_presentation").value = document.getElementById('presentation').textContent;
+    });
+</script>
+
+{% endblock content %}
