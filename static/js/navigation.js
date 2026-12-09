@@ -13,6 +13,16 @@ function collapse_auto_opened(){
     autoOpenedHeaders = [];
 }
 
+//сворачивание всех развёрнутых карточек (используется стикером и кликами по меню)
+function collapse_expanded_cards(){
+    $('.card-expanded').each(function(){
+        // кликаем по видимой стрелке-экспандеру: сработает штатный обработчик,
+        // который переключит иконки и вызовет collapse_card() с анимацией
+        $(this).find('.card-expander').not('.d-none').trigger('click');
+    });
+}
+
+
 
 //функция разворачивания карточки при клике пользователя
 function expand_card($card, card) {
@@ -61,14 +71,21 @@ $(document).on('click', '.card-expander', function(){
 
 //навигация по аккордеонному меню
 $(document).on('click', '.accordion-header', function(event){
-    // первый пользовательский клик: если он вне автооткрытой ветки — сворачиваем её
-    if (event.isTrigger !== true && autoOpenedHeaders.length) {
-        const $clicked = $(this);
-        const isOwnBranch = autoOpenedHeaders.some(function($h){
-            return $h.is($clicked) ||
-                   $h.next('.accordion-collapse').find($clicked).length > 0;
-        });
-        if (!isOwnBranch) collapse_auto_opened();
+    if (event.isTrigger !== true) {
+        // любой пользовательский клик по заголовку сворачивает развёрнутую карточку:
+        // заголовок либо выше по её ветке (ветка сейчас свернётся),
+        // либо вообще в другой ветке
+        collapse_expanded_cards();
+
+        // первый пользовательский клик: если он вне автооткрытой ветки — сворачиваем её
+        if (autoOpenedHeaders.length) {
+            const $clicked = $(this);
+            const isOwnBranch = autoOpenedHeaders.some(function($h){
+                return $h.is($clicked) ||
+                       $h.next('.accordion-collapse').find($clicked).length > 0;
+            });
+            if (!isOwnBranch) collapse_auto_opened();
+        }
     }
 
     const $tab = $(this).next('.accordion-collapse');
@@ -89,8 +106,6 @@ $(document).on('click', '.accordion-header', function(event){
             $el.prev().find('.accordion-button').addClass('collapsed');
         });
 });
-
-
 
 //алгоритм обрабатывает клик по чек-боксам выбора категорий карточек: текста, pdf, видео или картинки
 $(document).on('change', 'input[type="checkbox"][name="btncheck"]', function(){
@@ -122,10 +137,10 @@ $(document).on('click', '.btn-delete', function(){
 //сворачивание всех открытых веток аккордеона по клику на стикер
 $(document).on('click', '#collapse-all-sticker', function(){
     autoOpenedHeaders = [];             // сбрасываем: автооткрытых веток больше нет
+    collapse_expanded_cards();          // сворачиваем развёрнутые карточки
     $('.accordion-collapse.show').each(function(){
         const $el = $(this);
         $el.slideUp(350).removeClass('show');
         $el.prev().find('.accordion-button').addClass('collapsed');
     });
 });
-

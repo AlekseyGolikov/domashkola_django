@@ -1,4 +1,4 @@
-from django.contrib.auth import authenticate, login, update_session_auth_hash
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import redirect, render, reverse
@@ -52,6 +52,10 @@ def login_view(request):
     else:
         form = LoginForm()
     return render(request, 'accounts/login.html', {'form': form, 'error': error})
+
+def logout_view(request):
+    logout(request)
+    return redirect('storage:index')
 
 
 def signup_view(request):

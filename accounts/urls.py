@@ -1,6 +1,6 @@
 #accounts/urls.py
 from django.urls import path
-from django.contrib.auth.views import LogoutView, PasswordChangeDoneView, PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView
+from django.contrib.auth.views import PasswordChangeDoneView, PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView
 from django.urls import reverse_lazy
 from . import views
 from .forms import CustomPasswordResetForm, CustomSetPasswordForm
@@ -9,7 +9,7 @@ from .forms import CustomPasswordResetForm, CustomSetPasswordForm
 app_name = 'accounts'
 urlpatterns = [
     path('login/', views.login_view, name='login'),
-    path('logout/', LogoutView.as_view(), name='logout'),
+    path('logout/', views.logout_view, name='logout'),
     path('signup/', views.signup_view, name='signup'),
     path('cabinet/', views.cabinet_view, name='cabinet'),
     path('first_name_change/', views.first_name_change, name='first_name_change'),
