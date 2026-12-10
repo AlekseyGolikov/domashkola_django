@@ -66,19 +66,19 @@ class MenuItem {
     _id;
 
     _lvl_1_icon =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" class="bi bi-book ms-2 me-2" viewBox="0 0 16 16">
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="#0d6efd" class="bi bi-book ms-2 me-2" viewBox="0 0 16 16">
             <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
         </svg>`;
     _lvl_2_icon =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" class="bi bi-person ms-3 me-2" viewBox="0 0 16 16">
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="#0d6efd" class="bi bi-person ms-3 me-2" viewBox="0 0 16 16">
             <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4Zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10Z"/>
         </svg>`;
     _lvl_3_icon =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" fill="currentColor" class="bi bi-folder ms-4 me-2" viewBox="0 0 16 16">
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" fill="#0d6efd" class="bi bi-folder ms-4 me-2" viewBox="0 0 16 16">
             <path d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a1.99 1.99 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4H2.19zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139C1.72 3.042 1.95 3 2.19 3h5.396l-.707-.707z"/>
         </svg>`;
     _lvl_4_icon =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" fill="currentColor" class="bi bi-postcard ms-5 me-2" viewBox="0 0 16 16">
+        `<svg xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" fill="#0d6efd" class="bi bi-postcard ms-5 me-2" viewBox="0 0 16 16">
             <path fill-rule="evenodd" d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2ZM1 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4Zm7.5.5a.5.5 0 0 0-1 0v7a.5.5 0 0 0 1 0v-7ZM2 5.5a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1H2.5a.5.5 0 0 1-.5-.5Zm0 2a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1H2.5a.5.5 0 0 1-.5-.5Zm0 2a.5.5 0 0 1 .5-.5H6a.5.5 0 0 1 0 1H2.5a.5.5 0 0 1-.5-.5ZM10.5 5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3ZM13 8h-2V6h2v2Z"/>
         </svg>`
 
@@ -264,8 +264,6 @@ function open_saved_path(){
 
 }
 
-
-
 async function getMenu(user){
 
     try{
@@ -344,8 +342,6 @@ function finish_preloader() {
         document.body.classList.remove('loaded_hiding');
     }, 300);
 }
-
-
 
 class CheckboxItem {
 
@@ -479,7 +475,7 @@ class TemplateCard {
             case "text": this._card_body.innerHTML = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1rem\" height=\"1rem\" fill=\"#0d6efd\""
                                                         + "class=\"bi bi-card-text position-absolute top-0 end-0 m-2\" viewBox=\"0 0 16 16\">"
                                                         + "<path d=\"M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z\"/>"
-                                                        + "<path d=\"M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z\"/>"
+                                                        + "<path d=\"M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z\"/>"
                                                     + "</svg>";
                                                     break;
             case 'files': this._card_body.innerHTML = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1rem\" height=\"1rem\" fill=\"#0d6efd\" class=\"bi bi-file-earmark-pdf position-absolute top-0 end-0 m-2\" viewBox=\"0 0 16 16\">"
@@ -503,12 +499,6 @@ class TemplateCard {
         if (this._data.title != '') {
             this._card_body.innerHTML += "<h5 class=\"card-title\">" + this._data.title + "</h5>";
         }
-
-        // const card_visually_hidden = document.createElement('div');
-        // card_visually_hidden.classList.add('visually-hidden');
-        // card_visually_hidden.setAttribute('data-content', data.content);
-        // card_visually_hidden.id = this._data.id;
-        // this._card_body.appendChild(card_visually_hidden);
 
         this._card_body.innerHTML += this._collapsed_text_html();
         this._card_body.innerHTML += this._view_area_html();
@@ -537,7 +527,7 @@ class TemplateCard {
     }
 
     _collapsed_text_html() {
-        return "<p class=\"card-text flex-grow-1\">" + this._collapsed_text() + "</p>";
+        return "<div class=\"card-text flex-grow-1\">" + this._collapsed_text() + "</div>";
     }
 
     _view_area_html() {
@@ -560,7 +550,7 @@ class TemplateCard {
             'images': 'data/img/update?id=',
         }[this._footer_format] ?? '';
 
-        let html = "<div class=\"d-flex flex-row w-100 border border-primary border-bottom-0 border-start-0 border-end-0 \">"
+        let html = "<div class=\"card-footer-bar d-flex flex-row w-100 border border-primary border-bottom-0 border-start-0 border-end-0 \">"
             + "<div class=\"flex-grow-1 \">";
         if (link != '') {
             html += "<a href=\"" + link + "\" class=\" card-link link-offset-2 link-offset-3-hover link-underline link-underline-opacity-25 link-underline-opacity-100-hover \" target=\"_blank\" >Перейти по ссылке</a>";
@@ -596,50 +586,100 @@ class TemplateCard {
         return html;
     }
 
-    collapsing() {
-        if (this._card_body.querySelector('.card-title')) {
-            this._card_body.querySelector('.card-title').classList.remove('text-center');
-        }
-        if (this._view_area_prefix !== '') {
-            this._view_area().innerHTML = '';
-        }
-        const text = this._card_body.querySelector('.card-text');
-        text.innerHTML = this._collapsed_text();
 
-        const src = this._data.file
+    // базовое свёрнутое содержимое: урезанный текст, заполняющий карточку.
+    // Наследники переопределяют этот метод под свой тип контента.
+    _render_collapsed(text) {
+        text.innerHTML = this._collapsed_text();
+    }
+
+    // ---------- общие хелперы для свёрнутого вида ----------
+
+    // путь к медиафайлу карточки ('' если файла нет)
+    _file_src() {
+        return this._data.file
             ? 'media/' + encodeURIComponent(this._data.file)
             : '';
-        if (!src) return;
+    }
 
-        // контейнер — колонка: картинка по центру сверху, текст под ней
+    // контейнер-колонка: содержимое по центру, без переполнения
+    _prepare_collapsed_container(text) {
+        text.innerHTML = '';
         text.style.display = 'flex';
         text.style.flexDirection = 'column';
         text.style.justifyContent = 'center';   // выравнивание блока по вертикали
-        text.style.alignItems = 'center';       // картинка по горизонтали — в середину
+        text.style.alignItems = 'center';       // содержимое по горизонтали — в середину
         text.style.gap = '0.5rem';
         text.style.overflow = 'hidden';
+    }
 
+    // картинка-миниатюра: целиком в контейнер, без подрезки
+    _make_thumb(src, alt) {
         const thumb = document.createElement('img');
         thumb.src = src;
-        thumb.alt = this._data.title || '';
-        thumb.title = this._data.title;         // всплывающая подсказка
+        thumb.alt = alt || '';
+        thumb.title = alt;                      // всплывающая подсказка
         thumb.classList.add('img-thumbnail', 'rounded');
         thumb.style.maxHeight = '100%';         // не выше контейнера
         thumb.style.maxWidth = '100%';          // не шире контейнера
         thumb.style.width = 'auto';
         thumb.style.height = 'auto';
         thumb.style.objectFit = 'contain';      // без подрезки: картинка целиком
-        text.prepend(thumb);
+        return thumb;
     }
 
-
+    // ---------- общий каркас свёрнутой карточки ----------
+        // ---------- общий каркас свёрнутой карточки ----------
     expanding() {
         if (this._card_body.querySelector('.card-title')) {
             this._card_body.querySelector('.card-title').classList.add('text-center');
         }
-        this._card_body.querySelector('.card-text').innerHTML = this._data.content;
+        const text = this._card_body.querySelector('.card-text');
+        text.innerHTML = this._data.content;
+
+        // развёрнутая карточка: ограничение высоты текста снимаем,
+        // чтобы длинный контент не обрезался
+        text.style.overflow = '';
+
+        // развёрнутая карточка: внешний и внутренний отступы у подвала
+        const footer = this._card_body.querySelector('.card-footer-bar');
+        if (footer) {
+            footer.classList.add('mt-2', 'pt-2');
+        }
+
         this._fill_view_area();
     }
+
+
+    // ---------- общий каркас развёрнутой карточки ----------
+    collapsing() {
+        if (this._card_body.querySelector('.card-title')) {
+            this._card_body.querySelector('.card-title').classList.remove('text-center');
+        }
+
+        // свёрнутая карточка: отступы убираем
+        const footer = this._card_body.querySelector('.card-footer-bar');
+        if (footer) {
+            footer.classList.remove('mt-2', 'pt-2');
+        }
+
+        if (this._view_area_prefix !== '') {
+            this._view_area().innerHTML = '';
+        }
+        const text = this._card_body.querySelector('.card-text');
+        text.setAttribute('role', 'button');
+        // card-text занимает весь свободный объём свёрнутой карточки:
+        // flex-раскладка отдаёт ему высоту минус card-title и card-footer-bar.
+        // Высота становится определённой (не выводится из содержимого),
+        // поэтому height:100% у миниатюр (embed, video, img) вычисляется
+        // одинаково и при первом рендере, и после циклов expand/collapse
+        text.style.flex = '1 1 auto';
+        text.style.minHeight = '0';
+        text.style.overflow = 'hidden';
+
+        this._render_collapsed(text);
+    }
+
 
     _fill_view_area() {}
 }
@@ -651,6 +691,9 @@ class TextViewerCard extends TemplateCard {
             trancate_sizes: { 'notitle_link': 190, 'title_nolink': 120, 'notitle_nolink': 200, 'title_link': 100 },
         });
     }
+
+    // свёрнутая текстовая карточка — урезанный текст на всю свободную площадь.
+    // Базовый _render_collapsed делает ровно это, переопределение не требуется.
 }
 
 class PdfViewerCard extends TemplateCard {
@@ -662,6 +705,57 @@ class PdfViewerCard extends TemplateCard {
             trancate_sizes: { 'title_nolink': 120, 'notitle_nolink': 200 },
         });
     }
+
+        // свёрнутая pdf-карточка: если есть текст в content — урезанный текст,
+    // иначе миниатюра первой страницы pdf (встроенный просмотрщик без панели).
+    // Миниатюра неинтерактивна: поверх неё — прозрачная перегородка,
+    // клики по ней всплывают на card-text и раскрывают карточку.
+    _render_collapsed(text) {
+        if (this._data.content && this._data.content.length > 0) {
+            text.innerHTML = this._collapsed_text();
+            return;
+        }
+
+        const src = this._file_src();
+        if (!src) return;
+
+        this._prepare_collapsed_container(text);
+
+        // точка отсчёта для перегородки поверх миниатюры
+        text.style.position = 'relative';
+
+        const thumb = document.createElement('embed');
+        thumb.src = src + '#page=1&toolbar=0&navpanes=0';
+        thumb.type = 'application/pdf';
+        thumb.title = this._data.title;
+        thumb.style.width = '100%';
+        thumb.style.height = '100%';
+        thumb.style.border = 'none';
+
+        // для браузеров, где pointer-events на embed работает (например, Firefox);
+        // в Chrome встроенный просмотрщик PDF — отдельный контекст и это свойство
+        // игнорирует: все события перехватывает перегородка ниже
+        thumb.style.pointerEvents = 'none';
+        thumb.setAttribute('tabindex', '-1');
+
+        text.appendChild(thumb);
+
+        // прозрачная перегородка поверх миниатюры: перехватывает колесо, клики
+        // и выделение; события мыши до просмотрщика не доходят, а клики всплывают
+        // до card-text и обрабатываются его обработчиком раскрытия
+        const overlay = document.createElement('div');
+        overlay.style.position = 'absolute';
+        overlay.style.top = '0';
+        overlay.style.right = '0';
+        overlay.style.bottom = '0';
+        overlay.style.left = '0';
+        overlay.style.zIndex = '1';
+        overlay.style.cursor = 'pointer';     // рука над всей площадью миниатюры
+        overlay.style.background = 'transparent';
+
+        text.appendChild(overlay);
+    }
+
 
     _fill_view_area() {
         const area = this._view_area();
@@ -678,15 +772,285 @@ class VideoViewerCard extends TemplateCard {
             footer_format: 'movies',
             trancate_sizes: { 'title_nolink': 120, 'notitle_nolink': 200 },
         });
+
+        this._video = null;         // <video> для локального файла или прямой ссылки на файл
+        this._iframe = null;        // iframe внешнего плеера (YouTube, Rutube, VK, Яндекс.Диск)
+        this._embed_kind = null;    // 'file' | 'youtube' | 'rutube' | 'vk' | 'yadisk' | null
+        this._embed_src = '';       // src iframe — для пересоздания после сворачивания ветки
+        this._saved_time = 0;       // место останова
+        this._was_playing = false;  // играл ли ролик в момент сворачивания
+        this._is_expanded = false;  // карточка сейчас развёрнута?
+        this._thumb = null;         // постоянный элемент-миниатюра для отображения на свёрнутой карточке (создаётся один раз)
+
     }
 
+    // ---------- жизненный цикл карточки ----------
+
+    collapsing() {
+        // сначала пауза и запоминание места — super() очистит view-область
+        this.pause_playback();
+        this._is_expanded = false;
+        super.collapsing();
+    }
+
+    expanding() {
+        super.expanding();
+        this._is_expanded = true;
+    }
+
+    // ---------- развёрнутый вид: ссылка или файл ----------
+
     _fill_view_area() {
+        const area = this._setup_view_area();
+
+        if (this._data.link && this._data.link != '') {
+            this._fill_view_area_link(area);
+        } else if (this._data.file) {
+            this._append_video(area, 'media/' + this._data.file);
+        }
+    }
+
+    // контейнер 16:9 на всю ширину карточки — плеер масштабируется автоматически
+    _setup_view_area() {
         const area = this._view_area();
         area.classList.add('video-view-area');
-        area.innerHTML = '<embed src="media/' + this._data.file
-            + '" type="video/*" width="100%" height="100%" title="Документ video">';
+        return area;
+    }
+
+    _fill_view_area_link(area) {
+        const link = this._data.link;
+
+        const ytId = this._youtube_id(link);
+        if (ytId) {
+            this._make_embed(area,
+                'https://www.youtube.com/embed/' + ytId
+                + '?enablejsapi=1&rel=0'
+                + (this._saved_time > 0 ? '&start=' + Math.floor(this._saved_time) : ''),
+                'youtube');
+            return;
+        }
+
+        const rtId = this._rutube_id(link);
+        if (rtId) {
+            this._make_embed(area, 'https://rutube.ru/play/embed/' + rtId, 'rutube');
+            return;
+        }
+
+        const vk = this._vk_ids(link);
+        if (vk) {
+            const hash = (link.match(/[?&]hash=([^&]+)/) || [])[1];
+            this._make_embed(area,
+                'https://vk.com/video_ext.php?oid=' + vk.oid
+                + '&id=' + vk.id
+                + '&hd=2'
+                + (hash ? '&hash=' + hash : ''),
+                'vk');
+            return;
+        }
+
+        // публичный файл или папка Яндекс.Диска — штатный iframe-плеер
+        if (/^https?:\/\/(yadi\.sk|disk\.yandex\.(ru|com|by|kz))\/(i|d)\//i.test(link)) {
+            this._make_embed(area,
+                link + (link.includes('?') ? '&' : '?') + 'iframe=1', 'yadisk');
+            return;
+        }
+
+        if (this._is_video_file(link)) {
+            this._append_video(area, link);
+            return;
+        }
+
+        // произвольная страница: встроить видео нельзя — показываем подсказку
+        area.innerHTML = '<div class="alert alert-info mb-0">'
+            + 'Видео с этого ресурса нельзя встроить в карточку. '
+            + 'Воспользуйтесь ссылкой «Перейти по ссылке» в подвале карточки.'
+            + '</div>';
+    }
+
+    // свёрнутая видео-карточка: урезанный текст, если он есть,
+    // иначе первый кадр видеофайла как миниатюра.
+    // Миниатюра создаётся один раз и переживает циклы expand/collapse.
+    _render_collapsed(text) {
+        if (this._data.content && this._data.content.length > 0) {
+            text.innerHTML = this._collapsed_text();
+            return;
+        }
+
+        const src = this._file_src();
+        if (!src) return;
+
+        this._prepare_collapsed_container(text);
+
+        // контейнер — точка отсчёта для абсолютного позиционирования миниатюры
+        text.style.position = 'relative';
+
+        if (this._thumb === null) {
+            const thumb = document.createElement('video');
+            thumb.src = src;
+            thumb.preload = 'metadata';
+            thumb.muted = true;
+            thumb.title = this._data.title;
+
+            // миниатюра жёстко заполняет контейнер: без процентов и max-height,
+            // чей пересчёт при повторной вставке ненадёжен
+            thumb.style.position = 'absolute';
+            thumb.style.top = '0';
+            thumb.style.left = '0';
+            thumb.style.width = '100%';
+            thumb.style.height = '100%';
+            thumb.style.objectFit = 'contain';
+
+            // без этого свойство ловит мышь: колесо крутит видео, клик — запускает
+            thumb.style.pointerEvents = 'none';
+
+            // гарантируем отрисовку первого кадра: смещение на 0.001 сек
+            // заставляет браузер декодировать и показать кадр, а не пустой
+            thumb.addEventListener('loadeddata', () => {
+                thumb.currentTime = 0.001;
+            });
+
+            this._thumb = thumb;
+        }
+
+        // элемент уже с загруженными метаданными и отрисованным кадром —
+        // просто возвращаем его на место
+        text.appendChild(this._thumb);
+    }
+
+
+    // ---------- плееры ----------
+
+    // локальный файл (media/files/…) или прямая ссылка на видеофайл
+    _append_video(area, src) {
+        const video = document.createElement('video');
+        video.src = src;
+        video.controls = true;
+        video.setAttribute('playsinline', '');
+        video.preload = 'metadata';
+        video.title = this._data.title;
+
+        // восстановление места останова после пересоздания плеера
+        video.addEventListener('loadedmetadata', () => {
+            if (this._saved_time > 0 && this._saved_time < video.duration - 0.5) {
+                video.currentTime = this._saved_time;
+            }
+        });
+
+        this._video = video;
+        this._embed_kind = 'file';
+        area.appendChild(video);
+    }
+
+    _make_embed(area, src, kind) {
+        const title = (this._data.title || '').replace(/"/g, '&quot;');
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = title;
+        iframe.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture;');
+        iframe.setAttribute('allowfullscreen', '');
+
+        this._iframe = iframe;
+        this._embed_kind = kind;
+        this._embed_src = src;
+        area.appendChild(iframe);
+    }
+
+    // ---------- пауза и продолжение с места останова ----------
+
+    pause_playback() {
+        if (this._video) {
+            this._was_playing = !this._video.paused;
+            this._saved_time = this._video.currentTime;
+            this._video.pause();
+            return;
+        }
+
+        // YouTube: штатная команда паузы, время приходит через track_embed_time
+        if (this._embed_kind === 'youtube' && this._iframe) {
+            this._was_playing = true;
+            try {
+                this._iframe.contentWindow.postMessage(
+                    JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+            } catch (e) {}
+            return;
+        }
+
+        // VK, Rutube, Яндекс.Диск: JS-управление плеером не предоставляют —
+        // удаляем iframe (это останавливает воспроизведение),
+        // при возврате плеер пересоздаётся
+        if (this._iframe) {
+            this._was_playing = false;
+            this._saved_time = 0;
+            this._iframe.remove();
+            this._iframe = null;
+        }
+    }
+
+    resume_playback() {
+        if (!this._is_expanded || !this._was_playing) return;
+
+        if (this._video) {
+            if (this._saved_time > 0) {
+                this._video.currentTime = this._saved_time;
+            }
+            this._video.play().catch(() => {});   // браузер может потребовать жест пользователя
+            return;
+        }
+
+        if (this._embed_kind === 'youtube' && this._iframe && this._saved_time > 0) {
+            try {
+                this._iframe.contentWindow.postMessage(JSON.stringify(
+                    { event: 'command', func: 'seekTo', args: [Math.floor(this._saved_time), true] }), '*');
+                this._iframe.contentWindow.postMessage(JSON.stringify(
+                    { event: 'command', func: 'playVideo', args: [] }), '*');
+            } catch (e) {}
+            return;
+        }
+
+        // VK/Rutube/Яндекс: iframe был удалён при сворачивании — пересоздаём
+        if (!this._iframe && this._embed_src) {
+            this._fill_view_area();
+        }
+    }
+
+    // YouTube при enablejsapi=1 сам сообщает текущее время плеера — слушаем
+    track_embed_time(e) {
+        if (!this._iframe || e.source !== this._iframe.contentWindow) return;
+        const d = e.data;
+        if (d && d.event === 'infoDelivery' && d.info
+                && typeof d.info.currentTime === 'number') {
+            this._saved_time = d.info.currentTime;
+        }
+    }
+
+    // ---------- распознавание источников ----------
+
+    // id ролика YouTube (watch?v=, youtu.be/, shorts/)
+    _youtube_id(url) {
+        const m = url.match(
+            /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        return m ? m[1] : null;
+    }
+
+    // id ролика Rutube (rutube.ru/video/<uuid32>/)
+    _rutube_id(url) {
+        const m = url.match(/rutube\.ru\/video\/([a-f0-9]{32})\//);
+        return m ? m[1] : null;
+    }
+
+    // oid и id ролика VK: vk.com/video-123_456, vk.com/clip-123_456, vkvideo.ru/video-…
+    _vk_ids(url) {
+        const m = url.match(/(?:vk\.com|vkvideo\.ru)\/(?:video|clip)(-?\d+)_(\d+)/i);
+        return m ? { oid: m[1], id: m[2] } : null;
+    }
+
+    // ссылка ведёт на сам файл видео (по расширению)
+    _is_video_file(url) {
+        return /\.(mp4|webm|ogv|ogg|mov|m4v)(\?.*)?$/i.test(url);
     }
 }
+
+
 
 class ImageViewerCard extends TemplateCard {
     constructor(parentNode, data, user) {
@@ -695,6 +1059,17 @@ class ImageViewerCard extends TemplateCard {
             footer_format: 'images',
             trancate_sizes: { 'notitle_link': 190, 'title_nolink': 120, 'notitle_nolink': 200, 'title_link': 100 },
         });
+    }
+
+    // свёрнутая карточка-картинка: миниатюра сверху, урезанный текст под ней
+    _render_collapsed(text) {
+        text.innerHTML = this._collapsed_text();
+
+        const src = this._file_src() || this._data.link;
+        if (!src) return;
+
+        this._prepare_collapsed_container(text);
+        text.prepend(this._make_thumb(src, this._data.title));
     }
 
 
@@ -748,3 +1123,31 @@ function text_trancate(str, numLts){
 }
 
 text_trancate_sizes = { 'notitle_link': 190, 'title_nolink': 120, 'notitle_nolink': 200, 'title_link': 100 }
+
+// ---------- видео и сворачивание/разворачивание веток аккордеона ----------
+
+(function installVideoCardHooks() {
+    if (window.__videoCardHooks) return;
+    window.__videoCardHooks = true;
+
+    // ветка свернулась — все видео ставим на паузу, место останова запоминается
+    document.addEventListener('hidden.bs.collapse', function() {
+        cards.forEach(function(card) {
+            if (typeof card.pause_playback === 'function') card.pause_playback();
+        });
+    });
+
+    // ветка развернулась — развёрнутые видео-карточки продолжают с места останова
+    document.addEventListener('shown.bs.collapse', function() {
+        cards.forEach(function(card) {
+            if (typeof card.resume_playback === 'function') card.resume_playback();
+        });
+    });
+
+    // сообщения YouTube-плеера о текущем времени
+    window.addEventListener('message', function(e) {
+        cards.forEach(function(card) {
+            if (typeof card.track_embed_time === 'function') card.track_embed_time(e);
+        });
+    });
+})();

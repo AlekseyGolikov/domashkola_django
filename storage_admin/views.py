@@ -13,6 +13,7 @@ from .forms import TextForm, PdfForm, VideoUploadForm, VideoUpdateForm, ImgForm
 from storage.models import Content, Grades, Subjects, Presentation, FormatData
 
 
+
 def _nav_redirect(**params):
     """Редирект на индекс с параметрами открытой ветки меню."""
     url = reverse('storage:index')

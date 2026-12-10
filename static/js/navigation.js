@@ -69,6 +69,17 @@ $(document).on('click', '.card-expander', function(){
     }
 });
 
+//раскрытие свёрнутой карточки кликом по её тексту (и по миниатюре)
+$(document).on('click', '.card-collapsed .card-text', function(event){
+    // не перехватываем клики по ссылкам и элементам форм внутри текста
+    if ($(event.target).closest('a, button, input, label, select').length) return;
+
+    const $card = $(this).closest('.card');
+    // кликаем по видимой стрелке-экспандеру: сработает штатный обработчик,
+    // который переключит иконки и вызовет expand_card() с анимацией
+    $card.find('.card-expander').not('.d-none').trigger('click');
+});
+
 //навигация по аккордеонному меню
 $(document).on('click', '.accordion-header', function(event){
     if (event.isTrigger !== true) {

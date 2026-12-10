@@ -130,7 +130,7 @@ EMAIL_FILE_PATH = BASE_DIR / "emails"
 # Redirect to home URL after login (Default redirects to /accounts/profile/)
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'  # После выхода
-LOGIN_URL = 'accounts/login/'   # если неавторизованный посетитель попытается зайти на закрытую страницу сайта
+LOGIN_URL = '/accounts/login/'   # если неавторизованный посетитель попытается зайти на закрытую страницу сайта
 
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
 

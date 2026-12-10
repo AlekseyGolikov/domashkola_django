@@ -15,4 +15,5 @@ urlpatterns = [
     path('img/upload', views.upload_img, name = 'upload_img'),
     path('img/update', views.update_img, name = 'update_img'),
     path('delete', views.delete, name = 'delete'),
+
 ]

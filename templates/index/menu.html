@@ -4,8 +4,8 @@
 
         <div class="menu d-flex flex-nowrap align-items-center ">
 
-            <div class="menu-item d-flex align-items-center menu-item-large-displays">
-                <a class="btn btn-outline-primary btn-sm w-100 p-1" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu" role="button">
+            <div class="menu-item d-flex align-items-center menu-item-large-displays  ">
+                <a class="btn btn-outline-primary btn-sm w-75 p-1" href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu" role="button">
                         <div class="d-flex align-items-center justify-content-start  ">
                             <svg xmlns="http://www.w3.org/2000/svg" width="1.5rem" height="1.5rem" fill="currentColor" class="bi bi-list " viewBox="0 0 16 16">
                                 <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
@@ -38,7 +38,7 @@
             <div class="menu-item d-flex align-items-center align-self-stretch menu-item-large-displays hide-on-small-displays">
                 {% if user.is_authenticated %}
                     <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100 hide-on-small-displays">
-                        <a class="d-flex align-items-center justify-content-center btn btn-primary w-100 " href="{% url 'accounts:logout' %}" role="button" >
+                        <a class="d-flex align-items-center justify-content-center btn btn-primary w-75 " href="{% url 'accounts:logout' %}" role="button" >
                             <div class="ms-2  ">
 
                                 <!-- <svg class=" bi bi-person-circle " xmlns="http://www.w3.org/2000/svg" width="1.5rem" height="1.5rem" fill="currentColor"  viewBox="0 0 16 16">
@@ -61,7 +61,7 @@
                     </div>
                 {% else %}
                     <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100 hide-on-small-displays">
-                        <a class="btn btn-primary btn-sm col-sm-12 p-1 mb-1 w-100  " href="{% url 'accounts:signup' %}" role="button">
+                        <a class="btn btn-primary btn-sm col-sm-12 p-1 mb-1 w-75  " href="{% url 'accounts:signup' %}" role="button">
                             <div class="d-flex align-items-center justify-content-start  ">
                                 <div class="ms-2  ">
 
@@ -80,7 +80,7 @@
 
                         </a>
 
-                        <a class="btn btn-primary btn-sm col-sm-12 p-1 mt-1 w-100 " href="{% url 'accounts:login' %}" role="button">
+                        <a class="btn btn-primary btn-sm col-sm-12 p-1 mt-1 w-75 " href="{% url 'accounts:login' %}" role="button">
                             <div class="d-flex align-items-center justify-content-start  ">
                                 <div class="ms-2  ">
 
